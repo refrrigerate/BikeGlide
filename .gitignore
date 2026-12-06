@@ -1,3 +1,12 @@
+# Dependencies and build output
+node_modules/
+dist/
+
+# Local env files (keep .env.example)
+.env
+.env.local
+.env.*.local
+
 # Local presentation files (kept out of the repo)
 presentation/
 
