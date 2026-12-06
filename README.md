@@ -4,9 +4,10 @@ Photos (bikes, cities, hero background) are in `public/images/`. Each bike's fil
 
 ## Google sign-in
 The "Continue with Google" / "Sign up with Google" buttons work in two modes:
-- **Demo mode (default):** no setup. A small account picker asks for a name and Gmail address, then signs you in.
-- **Real Google accounts:** copy `.env.example` to `.env`, paste your OAuth Web client ID into `VITE_GOOGLE_CLIENT_ID=`, and restart `npm run dev`.
-  Create the ID at https://console.cloud.google.com/apis/credentials (type: Web application) and add `http://localhost:5173` under Authorised JavaScript origins.
+- **Real Google accounts (default):** uses the project's OAuth Web client ID, set in `src/lib/google.js`. It is public by design, not a secret.
+  Every address the site runs on must be listed under Authorised JavaScript origins for that ID at https://console.cloud.google.com/apis/credentials: `http://localhost:5173` for `npm run dev`, and the Vercel URL (e.g. `https://bike-glide.vercel.app`).
+  To use a different client ID, copy `.env.example` to `.env`, put it in `VITE_GOOGLE_CLIENT_ID=`, and restart `npm run dev`.
+- **Demo mode:** set `VITE_GOOGLE_CLIENT_ID=demo` in `.env`. A small account picker asks for a name and Gmail address, then signs you in.
 Code: `src/lib/google.js`, `src/components/GoogleButton.jsx`, `googleLogin` in `src/context/AppContext.jsx`.
 
 ## Syllabus map

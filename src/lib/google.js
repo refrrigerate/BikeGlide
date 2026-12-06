@@ -1,7 +1,9 @@
 // Google sign-in (Google Identity Services, popup flow).
-// Set VITE_GOOGLE_CLIENT_ID in .env to use real Google accounts.
-// Without it the app falls back to a demo account picker so the feature still works offline.
-export const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID || '';
+// The project's OAuth Web client ID is below. It is public by design (it ships in the page), not a secret.
+// VITE_GOOGLE_CLIENT_ID in .env overrides it. Set VITE_GOOGLE_CLIENT_ID=demo to use the demo account picker instead.
+const DEFAULT_CLIENT_ID = '453096410101-02b5r08l0ier4t972q823niir57ejtd9.apps.googleusercontent.com';
+const envClientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
+export const GOOGLE_CLIENT_ID = envClientId === 'demo' ? '' : (envClientId || DEFAULT_CLIENT_ID);
 export const hasRealGoogle = Boolean(GOOGLE_CLIENT_ID);
 
 let loader = null;
