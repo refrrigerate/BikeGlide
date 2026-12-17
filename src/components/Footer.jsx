@@ -4,11 +4,11 @@ import { Logo } from './Navbar';
 import { useApp } from '../context/AppContext';
 
 export default function Footer() {
-  const { toast } = useApp();
+  const { user, toast } = useApp();
   return (
     <>
-      <section className="cta"><h2>Ready to ride?</h2><p>Create a free account and book your first bike in under a minute.</p>
-        <Link to="/auth?mode=signup" className="btn btn-light">Create free account</Link></section>
+      {!user && <section className="cta"><h2>Ready to ride?</h2><p>Create a free account and book your first bike in under a minute.</p>
+        <Link to="/auth?mode=signup" className="btn btn-light">Create free account</Link></section>}
       <footer className="footer">
         <div className="container fgrid">
           <div><Logo /><p>India's trusted two-wheeler rental platform. Ride clean, ride safe.</p>
