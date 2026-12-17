@@ -32,7 +32,8 @@ function SignIn({ onDone, onSwitch, notice }) {
   });
   const { values: v } = form;
   const c = (n) => ({ name: n, value: v[n], onChange: form.onChange, onBlur: form.onBlur, error: form.showError(n) });
-  const refresh = () => { setCaptcha(newCaptcha()); };
+  // A new code always clears the old answer, so a stale entry never fails the check.
+  const refresh = () => { setCaptcha(newCaptcha()); form.onChange({ target: { name: 'code', value: '' } }); };
 
   const submit = form.handleSubmit(() => {
     const err = signIn(v.email, v.password, remember);
