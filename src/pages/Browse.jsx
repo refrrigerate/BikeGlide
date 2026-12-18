@@ -17,7 +17,8 @@ export default function Browse() {
   const searchRef = useRef(null);
   useEffect(() => { searchRef.current?.focus(); }, []);
 
-  const counts = useMemo(() => Object.fromEntries(CATEGORIES.map((c) => [c, BIKES.filter((b) => b.category === c).length])), []);
+  const inCity = useMemo(() => BIKES.filter((b) => city === 'All' || b.cities.includes(city)), [city]);
+  const counts = useMemo(() => Object.fromEntries(CATEGORIES.map((c) => [c, inCity.filter((b) => b.category === c).length])), [inCity]);
   const list = useMemo(() => {
     let r = BIKES.filter((b) => (cat === 'All' || b.category === cat) && (city === 'All' || b.cities.includes(city))
       && b.name.toLowerCase().includes(q.trim().toLowerCase()) && (!savedOnly || favs.includes(b.id)));
@@ -33,7 +34,7 @@ export default function Browse() {
       <section className="page-hero"><h1>Find your perfect ride</h1><p>Browse the full fleet. Pick your city, pick your style.</p></section>
       <div className="container section-tight">
         <div className="tabs" role="tablist">
-          {['All', ...CATEGORIES].map((c) => (<button key={c} role="tab" aria-selected={cat === c} className={cat === c ? 'on' : ''} onClick={() => setCat(c)}>{c === 'All' ? 'All bikes' : c + 's'}<i>{c === 'All' ? BIKES.length : counts[c]}</i></button>))}
+          {['All', ...CATEGORIES].map((c) => (<button key={c} role="tab" aria-selected={cat === c} className={cat === c ? 'on' : ''} onClick={() => setCat(c)}>{c === 'All' ? 'All bikes' : c.endsWith('s') ? c : c + 's'}<i>{c === 'All' ? inCity.length : counts[c]}</i></button>))}
         </div>
         <div className="filters">
           <input ref={searchRef} type="search" placeholder="Search by bike name…" aria-label="Search bikes" value={query} onChange={(e) => setQuery(e.target.value)} />

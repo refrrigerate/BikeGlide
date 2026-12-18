@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
 
-export const Logo = () => (<Link to="/" className="logo" aria-label="BikeGlide home"><span className="logo-mark" aria-hidden="true">B</span>Bike<b>Glide</b></Link>);
+export const Logo = () => (<Link to="/" className="logo" aria-label="BikeGlide home">Bike<b>Glide</b></Link>);
 
 export default function Navbar() {
   const { user, logout, theme, setTheme } = useApp();
